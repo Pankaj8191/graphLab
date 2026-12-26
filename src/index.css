@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-[#08090c] font-sans text-zinc-200 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.28);
+    color: #ecfeff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #52525b;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+@layer components {
+  .panel-surface {
+    @apply border-zinc-800/80 bg-[#0d0e12];
+  }
+
+  .section-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500;
+  }
+
+  .range-cyan {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: #27272a;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .range-cyan:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .range-cyan::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #22d3ee;
+    border: 2px solid #083344;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+
+  .range-cyan::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.18);
+  }
+
+  .range-cyan::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #22d3ee;
+    border: 2px solid #083344;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+  }
+
+  .range-cyan::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #27272a;
+  }
+}
